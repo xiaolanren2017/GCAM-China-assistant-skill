@@ -1,6 +1,6 @@
 # gcam-china-assistant
 
-一个 **TRAE AI Skill**（`SKILL.md` + `references/` + `scripts/`），用于辅助 GCAM-China v8 工作区的配置修改、情景编写、模型运行和失败诊断。
+一个 ** AI Skill**（`SKILL.md` + `references/` + `scripts/`），用于辅助 GCAM-China v8 工作区的配置修改、情景编写、模型运行和失败诊断。
 
 面向两类用户：
 - **新手用户**：30 分钟快速跑通 Reference、看懂术语、使用现成情景配方
