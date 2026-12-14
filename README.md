@@ -17,7 +17,7 @@
 把整个目录放到你的 GCAM-China 工作区根目录下：
 
 ```
-<你的工作区>/.trae/skills/gcam-china-assistant/
+<你的工作区>/skills/gcam-china-assistant/
 ```
 
 TRAE 启动时自动发现。
@@ -26,15 +26,15 @@ TRAE 启动时自动发现。
 
 ```powershell
 cd <你的工作区>
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\install-global.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\install-global.ps1
 ```
 
-安装到 `%USERPROFILE%\.trae-cn\skills\gcam-china-assistant\`，任意工作区都能用。
+安装到 `%USERPROFILE%\skills\gcam-china-assistant\`，任意工作区都能用。
 
 ### 方式 C：一键打包
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\export-skill.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\export-skill.ps1
 ```
 
 在工作区根目录生成 `gcam-china-assistant.skill`（zip 包），可分享给他人。
@@ -47,13 +47,13 @@ powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scr
 
 ```powershell
 # 1. 指纹检测（退出码 0=OK，2=版本不同）
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\detect-version.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\detect-version.ps1
 
 # 2. 刷新自动事实（重新生成 references/auto-facts.md 和 version-fingerprint.json）
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\refresh-facts.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\refresh-facts.ps1
 
 # 3. 验证当前 configuration.xml 没有硬伤
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\validate-config.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\validate-config.ps1
 ```
 
 ---
