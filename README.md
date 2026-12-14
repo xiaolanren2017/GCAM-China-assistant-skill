@@ -1,4 +1,4 @@
-
+#GCAM China assistant skill
 
 一个 ** AI Skill**（`SKILL.md` + `references/` + `scripts/`），用于辅助 GCAM-China v8 工作区的配置修改、情景编写、模型运行和失败诊断。
 
