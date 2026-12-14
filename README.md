@@ -123,7 +123,7 @@ gcam-china-assistant/
 |---|---|---|
 | 1.0 | v8 (基于 GCAM 8.2) | 8.2 |
 
-换到 GCAM 8.3/9.0 等大版本时：
+换到其他版本时：
 1. 跑 `detect-version.ps1` 会退出码 2
 2. 按 `references/versioning.md` 流程更新文档
 3. 重新下载对应 tag 的 `JGCRI/gcam-doc` 文档放入 `references/core-gcam-v8.x/`
