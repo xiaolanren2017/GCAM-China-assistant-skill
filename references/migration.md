@@ -3,23 +3,23 @@
 本助手由两部分组成，迁移时都要带上：
 
 ```
-<工作区>/.trae/skills/gcam-china-assistant/     ← 助手本体（技能说明 + 知识库 + 脚本）
+<工作区>/skills/gcam-china-assistant/     ← 助手本体（技能说明 + 知识库 + 脚本）
 <工作区>/                                       ← GCAM-China 发行包（模型本体，另行拷贝）
 ```
 
 ## 1. 换文件夹（同一台电脑）
 
-1. 把整个 `.trae\skills\gcam-china-assistant` 文件夹复制到**新工作区根目录**下的 `.trae\skills\` 中，保持层级不变：
+1. 把整个 `skills\gcam-china-assistant` 文件夹复制到**新工作区根目录**下的 `.trae\skills\` 中，保持层级不变：
 
 ```
-<新工作区>\.trae\skills\gcam-china-assistant\SKILL.md
+<新工作区>\skills\gcam-china-assistant\SKILL.md
 ```
 
 2. 确认新工作区根目录下有 `exe\`（脚本靠"向上查找含 exe 的目录"来定位工作区，层级对了就不用改脚本）。
 3. 运行自检，确认路径全部可解析：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\validate-config.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\validate-config.ps1
 ```
 
 4. 如 `JAVA_HOME` 变了：改 `exe\run-gcam.bat` 里的 `SET JAVA_HOME=...`；`run-gcam.ps1` 会先检查 `D:\jdk-18.0.1.1`，不存在时会提示并回退到系统 Java。
@@ -30,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scr
 ### 2.1 打包
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\export-skill.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\export-skill.ps1
 ```
 
 会在工作区根目录生成 `gcam-china-assistant.skill`（zip 格式，含 PDF 手册与全部参考文档，约 3 MB）。
@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scr
 3. 把解压出的 `gcam-china-assistant` 文件夹放到：
 
 ```
-E:\gcam-china\.trae\skills\gcam-china-assistant\
+E:\gcam-china\skills\gcam-china-assistant\
 ```
 
 4. 用新版 Trae 打开 `E:\gcam-china`，技能会自动被识别（技能列表中出现 gcam-china-assistant）。
@@ -52,10 +52,9 @@ E:\gcam-china\.trae\skills\gcam-china-assistant\
 
 ```powershell
 cd E:\gcam-china
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\detect-version.ps1
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\refresh-facts.ps1
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\validate-config.ps1
-```
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\detect-version.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\refresh-facts.ps1
+powershell -ExecutionPolicy Bypass -File .\.trae\
 
 若第一条就报版本差异，先按 `versioning.md` 核对，再执行第二条。
 
@@ -64,20 +63,20 @@ powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scr
 一条命令安装（会自动清理机器相关生成物）：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\install-global.ps1 -Force
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\install-global.ps1 -Force
 ```
 
 目标目录：
 
 ```
-C:\Users\<用户名>\.trae-cn\skills\gcam-china-assistant\
+C:\Users\<用户名>\skills\gcam-china-assistant\
 ```
 
 全局副本是**快照**：修改工作区内的助手后需重新运行该脚本同步。全局模式下脚本定位工作区会退化为"当前目录向上查找"，因此**运行脚本前先 cd 到工作区根目录**：
 
 ```powershell
 cd E:\gcam-china
-powershell -ExecutionPolicy Bypass -File "C:\Users\<用户名>\.trae-cn\skills\gcam-china-assistant\scripts\validate-config.ps1"
+powershell -ExecutionPolicy Bypass -File "C:\Users\<用户名>\skills\gcam-china-assistant\scripts\validate-config.ps1"
 ```
 
 ## 3. 换电脑后的必查清单
