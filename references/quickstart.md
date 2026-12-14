@@ -12,7 +12,7 @@
 
 ```powershell
 cd <工作区>
-powershell -ExecutionPolicy Bypass -File .\.trae\skills\gcam-china-assistant\scripts\validate-config.ps1
+powershell -ExecutionPolicy Bypass -File .\skills\gcam-china-assistant\scripts\validate-config.ps1
 ```
 
 出现 `结果: ... FAIL=0` 和 `自检通过` 才能继续。
